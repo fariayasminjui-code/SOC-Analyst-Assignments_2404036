@@ -1,0 +1,10 @@
+# PARTIAL LIST ONLY
+# These are the client IPs visible in the supplied report screenshots.
+# The report confirms 1,753 unique IPs in total, but does not contain the full list.
+66.249.73.135
+46.105.14.53
+130.237.218.86
+75.97.9.59
+50.16.19.13
+209.85.238.199
+68.180.224.225

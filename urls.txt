@@ -1,0 +1,8 @@
+# PARTIAL LIST ONLY
+# These requested URLs are visible in the report's HTTP 404 investigation.
+# The report states there are 1,498 unique URLs in total; the full list is not included.
+/favicon.ico
+/style2.css
+/reset.css
+/images/jordan-80.png
+/images/web/2009/banner.png

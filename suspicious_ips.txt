@@ -1,0 +1,3 @@
+# No confirmed suspicious IP addresses could be extracted from the supplied report.
+# The report records 5 SQL-keyword matches, but does not show the matching IP rows.
+# Re-generate this file from the complete access.log using generate_files.sh.
