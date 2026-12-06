@@ -1,40 +1,32 @@
-# SOC Analyst Assignments
+# Week 01: Threat Intelligence — SolarWinds Orion (SUNBURST)
 
-**Author:** **Faria Yasmin Jui** ([`@fariayasminjui-code`](https://github.com/fariayasminjui-code))  
-**Focus:** Security Operations, Threat Intelligence, Detection & Incident Response
-
-This repository contains my weekly coursework and practical lab submissions for the SOC Analyst track. Each week's folder stores the corresponding investigation reports, structured threat data, and supporting evidence.
-
----
-
-## Weekly Index
-
-| Week | Topic | Contents | Status |
-| :--- | :--- | :--- | :--- |
-| **Week 01** | [Threat Intelligence — SolarWinds SUNBURST](./Week-01-Threat-Intelligence/) | Threat Intelligence Report, MITRE ATT&CK Navigator JSON, STIX 2.1 IOCs, Evidence | |
-| **Week 02** | [Week 02](./Week-02/) | Building a Complete SOC Home Lab: Ubuntu Server 24.04, pfSense Firewall, Wazuh v4.14.11 SIEM Deployment, Windows Host Agent Integration & Remote Administration (PuTTY, MobaXterm, FileZilla) | |
-| **Week 03** | [Week 03](./Week-03/) | Apache Log Analysis with Linux CLI Tools | |
-| **Week 04** | [Week 04](./Week-04/) | Windows_Log_Analysis_Manual | |
+**Submitted By:** Faria Yasmin Jui (`fariayasminjui-code`)  
+**Subject:** Software Supply Chain Threat Intelligence & ATT&CK Mapping  
+**Case Study:** SolarWinds Orion / SUNBURST (`APT29` / `NOBELIUM`)
 
 ---
 
-## Repository Layout
+## Summary
 
-```text
-SOC-Analyst-Assignments/
-├── README.md
-├── .gitignore
-├── Week-01-Threat-Intelligence/
-│   ├── README.md
-│   ├── Threat-Intelligence-Report-SolarWinds.md
-│   ├── attack-navigator-layer.json
-│   ├── ioc-bundle-stix2.json
-│   └── evidence/
-│       ├── mitre-attack-navigator.png
-│       └── SolarWinds_SUNBURST_Attack.svg
-├── Week-02/
-│   └── README.md
-├── Week-03/
-│   └── README.md
-└── Week-04/
-    └── README.md
+This module investigates the 2020 SolarWinds Orion supply chain compromise attributed to **APT29 (NOBELIUM / Midnight Blizzard)**. It documents the incident timeline, adversary profile, technical behavior of the **SUNBURST** backdoor, **MITRE ATT&CK Enterprise v14** technique mapping, **STIX 2.1** Indicators of Compromise (IOCs), and defensive detection/remediation controls.
+
+---
+
+## Deliverables
+
+- **[`Threat-Intelligence-Report-SolarWinds.md`](./Threat-Intelligence-Report-SolarWinds.md)** — Full analytical report covering executive brief, adversary profile, malware behavior, kill-chain breakdown, ATT&CK table, IOCs, and detection rules.
+- **[`attack-navigator-layer.json`](./attack-navigator-layer.json)** — MITRE ATT&CK Navigator layer (v14) mapping the campaign's TTPs.
+- **[`ioc-bundle-stix2.json`](./ioc-bundle-stix2.json)** — Structured STIX 2.1 bundle of file hashes, C2 domains, and IPv4 indicators.
+- **[`evidence/`](./evidence/)** — Visual exports of the ATT&CK Navigator heatmap.
+
+---
+
+## ATT&CK Navigator Visuals
+
+To inspect the interactive layer, load [`attack-navigator-layer.json`](./attack-navigator-layer.json) into the [MITRE ATT&CK Navigator](https://mitre-attack.github.io/attack-navigator/).
+
+### Layer Overview (SVG)
+![ATT&CK Navigator Layer SVG](./evidence/SolarWinds_SUNBURST_Attack.svg)
+
+### Navigator Screenshot
+![ATT&CK Navigator Screenshot](./evidence/mitre-attack-navigator.png)

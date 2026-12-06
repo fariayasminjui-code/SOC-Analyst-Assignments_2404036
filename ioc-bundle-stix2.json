@@ -1,0 +1,97 @@
+{
+  "type": "bundle",
+  "id": "bundle--5f8a2e1c-9b4a-4c3d-8e1f-202012130001",
+  "objects": [
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--7c3e1b2a-4d5e-4f6a-8b9c-202012130001",
+      "created": "2024-01-01T00:00:00.000Z",
+      "modified": "2024-01-01T00:00:00.000Z",
+      "name": "SolarWinds SUNBURST C2 Domain (avsvmcloud.com)",
+      "description": "Primary DGA-based Command and Control domain used by SUNBURST backdoor.",
+      "pattern": "[domain-name:value = 'avsvmcloud.com']",
+      "pattern_type": "stix",
+      "valid_from": "2020-03-01T00:00:00.000Z",
+      "labels": ["malicious-activity"]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--7c3e1b2a-4d5e-4f6a-8b9c-202012130002",
+      "created": "2024-01-01T00:00:00.000Z",
+      "modified": "2024-01-01T00:00:00.000Z",
+      "name": "SolarWinds C2 Domain (digitalcollege.org)",
+      "description": "Secondary C2 domain associated with the SolarWinds SUNBURST campaign.",
+      "pattern": "[domain-name:value = 'digitalcollege.org']",
+      "pattern_type": "stix",
+      "valid_from": "2020-03-01T00:00:00.000Z",
+      "labels": ["malicious-activity"]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--7c3e1b2a-4d5e-4f6a-8b9c-202012130003",
+      "created": "2024-01-01T00:00:00.000Z",
+      "modified": "2024-01-01T00:00:00.000Z",
+      "name": "SolarWinds C2 Domain (freescanonline.com)",
+      "description": "Secondary C2 domain associated with the SolarWinds SUNBURST campaign.",
+      "pattern": "[domain-name:value = 'freescanonline.com']",
+      "pattern_type": "stix",
+      "valid_from": "2020-03-01T00:00:00.000Z",
+      "labels": ["malicious-activity"]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--7c3e1b2a-4d5e-4f6a-8b9c-202012130004",
+      "created": "2024-01-01T00:00:00.000Z",
+      "modified": "2024-01-01T00:00:00.000Z",
+      "name": "SUNBURST Trojanized DLL SHA-256",
+      "description": "SHA-256 hash of malicious SolarWinds.Orion.Core.BusinessLayer.dll containing SUNBURST.",
+      "pattern": "[file:hashes.'SHA-256' = '32519b85c0b422e4656de6e6c41878e95fd95026267daab4215ee59c107d6c77']",
+      "pattern_type": "stix",
+      "valid_from": "2020-03-01T00:00:00.000Z",
+      "labels": ["malicious-activity"]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--7c3e1b2a-4d5e-4f6a-8b9c-202012130005",
+      "created": "2024-01-01T00:00:00.000Z",
+      "modified": "2024-01-01T00:00:00.000Z",
+      "name": "SUNBURST Trojanized DLL Variant SHA-256",
+      "description": "SHA-256 hash of alternate trojanized SolarWinds.Orion.Core.BusinessLayer.dll build.",
+      "pattern": "[file:hashes.'SHA-256' = 'ce77d116a074dab7a22a0fd4f2c1ab475f16eec42e1ded3c0b0aa8211fe858d6']",
+      "pattern_type": "stix",
+      "valid_from": "2020-03-01T00:00:00.000Z",
+      "labels": ["malicious-activity"]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--7c3e1b2a-4d5e-4f6a-8b9c-202012130006",
+      "created": "2024-01-01T00:00:00.000Z",
+      "modified": "2024-01-01T00:00:00.000Z",
+      "name": "SolarWinds C2 IPv4 (13.59.205.66)",
+      "description": "IPv4 address associated with SolarWinds SUNBURST C2 infrastructure.",
+      "pattern": "[ipv4-addr:value = '13.59.205.66']",
+      "pattern_type": "stix",
+      "valid_from": "2020-03-01T00:00:00.000Z",
+      "labels": ["malicious-activity"]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--7c3e1b2a-4d5e-4f6a-8b9c-202012130007",
+      "created": "2024-01-01T00:00:00.000Z",
+      "modified": "2024-01-01T00:00:00.000Z",
+      "name": "SolarWinds C2 IPv4 (54.193.127.66)",
+      "description": "IPv4 address associated with SolarWinds SUNBURST C2 infrastructure.",
+      "pattern": "[ipv4-addr:value = '54.193.127.66']",
+      "pattern_type": "stix",
+      "valid_from": "2020-03-01T00:00:00.000Z",
+      "labels": ["malicious-activity"]
+    }
+  ]
+}

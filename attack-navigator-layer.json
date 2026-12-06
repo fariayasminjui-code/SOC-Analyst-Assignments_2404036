@@ -1,0 +1,278 @@
+{
+  "name": "SolarWinds SUNBURST Attack",
+  "versions": {
+    "attack": "14",
+    "navigator": "4.9.5",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "MITRE ATT&CK mapping for the SolarWinds Orion (SUNBURST / Solorigate) supply chain attack attributed to APT29 (NOBELIUM).",
+  "filters": {
+    "platforms": [
+      "Windows",
+      "Azure AD",
+      "Office 365",
+      "SaaS"
+    ]
+  },
+  "sorting": 0,
+  "layout": {
+    "layout": "side",
+    "aggregateFunction": "average",
+    "showID": true,
+    "showName": true,
+    "showAggregateScores": false,
+    "countUnscored": false
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1195.002",
+      "tactic": "initial-access",
+      "score": 1,
+      "color": "#e63946",
+      "comment": "Attackers compromised the SolarWinds Orion build environment and inserted the SUNBURST backdoor into SolarWinds.Orion.Core.BusinessLayer.dll, which was digitally signed and distributed to ~18,000 customers.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1059.001",
+      "tactic": "execution",
+      "score": 1,
+      "color": "#e63946",
+      "comment": "Used PowerShell scripts during post-exploitation for reconnaissance, credential harvesting, and lateral movement.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1059.003",
+      "tactic": "execution",
+      "score": 1,
+      "color": "#e63946",
+      "comment": "Spawned cmd.exe to execute system commands and stage secondary payloads.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1543.003",
+      "tactic": "persistence",
+      "score": 1,
+      "color": "#e63946",
+      "comment": "SUNBURST persisted by running inside the legitimate SolarWinds.BusinessLayerHost Windows service.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1574.002",
+      "tactic": "persistence",
+      "score": 1,
+      "color": "#e63946",
+      "comment": "The trojanized SolarWinds.Orion.Core.BusinessLayer.dll was loaded directly by the legitimate SolarWinds Orion host process.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1027",
+      "tactic": "defense-evasion",
+      "score": 1,
+      "color": "#e63946",
+      "comment": "SUNBURST used compressed and encoded strings as well as FNV-1a hashed API, service, and process names to evade static analysis.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1036.005",
+      "tactic": "defense-evasion",
+      "score": 1,
+      "color": "#e63946",
+      "comment": "Disguised C2 traffic as legitimate Orion Improvement Program (OIP) XML/JSON telemetry and used legitimate-looking filenames.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1070.004",
+      "tactic": "defense-evasion",
+      "score": 1,
+      "color": "#e63946",
+      "comment": "Removed temporary files, secondary payloads, and forensic artifacts after execution.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1497",
+      "tactic": "defense-evasion",
+      "score": 1,
+      "color": "#e63946",
+      "comment": "Implemented a 12-14 day dormancy period and checked for Active Directory domain membership and analysis environments before activating.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1562.001",
+      "tactic": "defense-evasion",
+      "score": 1,
+      "color": "#e63946",
+      "comment": "Checked running processes and services against blocklists of AV/EDR/forensic tools and disabled or avoided security tooling.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1007",
+      "tactic": "discovery",
+      "score": 1,
+      "color": "#f4a261",
+      "comment": "Enumerated Windows services to identify installed security and monitoring software.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1016",
+      "tactic": "discovery",
+      "score": 1,
+      "color": "#f4a261",
+      "comment": "Gathered victim network configuration, IP addresses, MAC addresses, and domain details.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1033",
+      "tactic": "discovery",
+      "score": 1,
+      "color": "#f4a261",
+      "comment": "Collected active user and domain account information for targeting.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1057",
+      "tactic": "discovery",
+      "score": 1,
+      "color": "#f4a261",
+      "comment": "Enumerated running processes and compared them against hashed security tool lists.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1082",
+      "tactic": "discovery",
+      "score": 1,
+      "color": "#f4a261",
+      "comment": "Collected OS version, hostname, and system architecture details.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1021.001",
+      "tactic": "lateral-movement",
+      "score": 1,
+      "color": "#e63946",
+      "comment": "Used compromised credentials to move laterally across victim networks via Remote Desktop Protocol (RDP).",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1021.002",
+      "tactic": "lateral-movement",
+      "score": 1,
+      "color": "#e63946",
+      "comment": "Used SMB and Windows Admin Shares to transfer tools and execute payloads remotely.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1005",
+      "tactic": "collection",
+      "score": 1,
+      "color": "#f4a261",
+      "comment": "Collected sensitive files, configuration data, and credentials from local compromised systems.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1039",
+      "tactic": "collection",
+      "score": 1,
+      "color": "#f4a261",
+      "comment": "Accessed and harvested sensitive documents from internal network shared drives.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1074.001",
+      "tactic": "collection",
+      "score": 1,
+      "color": "#f4a261",
+      "comment": "Staged and compressed collected data locally prior to exfiltration.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1071.001",
+      "tactic": "command-and-control",
+      "score": 1,
+      "color": "#e63946",
+      "comment": "Used HTTP/HTTPS protocols disguised as SolarWinds OIP API traffic for C2 communications.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1573.002",
+      "tactic": "command-and-control",
+      "score": 1,
+      "color": "#e63946",
+      "comment": "Protected C2 traffic and payloads using asymmetric cryptography.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1568.002",
+      "tactic": "command-and-control",
+      "score": 1,
+      "color": "#e63946",
+      "comment": "Used a custom DGA to encode victim domain names into subdomains of avsvmcloud[.]com.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1041",
+      "tactic": "exfiltration",
+      "score": 1,
+      "color": "#e63946",
+      "comment": "Exfiltrated stolen data over the established HTTPS C2 channel.",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1567.002",
+      "tactic": "exfiltration",
+      "score": 1,
+      "color": "#e63946",
+      "comment": "Exfiltrated collected data to attacker-controlled cloud storage and web services.",
+      "enabled": true,
+      "showSubtechniques": true
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#ff6666",
+      "#ffe766",
+      "#8ec843"
+    ],
+    "minValue": 0,
+    "maxValue": 100
+  },
+  "legendItems": [
+    {
+      "label": "High-Impact / Core TTP",
+      "color": "#e63946"
+    },
+    {
+      "label": "Discovery / Collection TTP",
+      "color": "#f4a261"
+    }
+  ],
+  "showTacticRowBackground": true,
+  "tacticRowBackground": "#1d3557",
+  "selectTechniquesAcrossTactics": true,
+  "selectSubtechniquesWithParent": false
+}
